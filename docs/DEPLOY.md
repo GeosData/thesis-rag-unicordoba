@@ -16,8 +16,15 @@ gcloud run deploy scholar-rag-api --source . --region us-east1 --allow-unauthent
 # desde la raíz del repo
 npx wrangler pages deploy web --project-name scholar-rag --branch main --commit-dirty=true
 ```
-- Sube los archivos de `web/` (estático). Segundos.
-- URL: `https://scholar-rag.pages.dev` · panel: `/stats.html`
+- Sube los archivos de `web/` (estático) y compila `functions/` de la raíz (gate de acceso). Segundos.
+- URL: `https://ideas.geosdata.com` · panel: `/stats.html`. `*.pages.dev` redirige 302 a `ideas.geosdata.com`.
+
+### Gate de acceso (solo Google)
+- `functions/_middleware.ts` usa `functions/_lib/internal-gate.ts` (módulo reutilizable para cualquier herramienta en Pages): sin sesión → 302 a `auth.geosdata.com/login?callbackURL=<URL original>`; con sesión válida de un usuario autorizado → sirve el estático; autorizado no → página 403 en español con "Salir y entrar con otra cuenta" (`POST /_auth/sign-out`).
+- La sesión se valida con `GET auth.geosdata.com/api/auth/get-session` reenviando la cookie y se cachea 5 min (Cache API, clave = SHA-256 de la cookie, nunca la cookie).
+- Secrets del proyecto Pages: `ADMIN_USER_IDS` (ids api-auth, coma) y `ALLOWED_EMAILS` (opcional). Vacíos = nadie entra. `npx wrangler pages secret put ADMIN_USER_IDS --project-name scholar-rag`.
+- Tests: `node --test "test/*.test.ts"` (Node 24, sin dependencias).
+- Runbook general: vault `projects/geosdata/infra/auth/Gate-Herramientas-Internas.md`.
 
 ## Recargar el corpus (si cambian/aumentan las tesis)
 ```
