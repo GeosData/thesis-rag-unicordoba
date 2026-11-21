@@ -4,17 +4,15 @@
 
 ## Subir el backend (api → Cloud Run)
 ```
-cd api
-gcloud run deploy scholar-rag-api --source . --region us-east1 --allow-unauthenticated \
-  --env-vars-file .env.deploy.yaml --memory 2Gi --cpu 2 --project geosdata --quiet
+make deploy-api   # desde la raíz; `make deploy` sube api y web
 ```
+- Corre `gcloud run deploy scholar-rag-api --source api --region us-east1 --project geosdata`: conserva las variables, memoria y CPU que ya tiene el servicio (para cambiar variables: `gcloud run services update scholar-rag-api --update-env-vars`, nunca `--set-*`).
 - Buildea el Dockerfile y despliega. Tarda ~2-4 min. La primera request tras subir es lenta (cold start descarga el modelo de embeddings a `/tmp`).
 - URL: `https://scholar-rag-api-448285277410.us-east1.run.app`
 
 ## Subir la web (front → Cloudflare Pages)
 ```
-# desde la raíz del repo
-npx wrangler pages deploy web --project-name scholar-rag --branch main --commit-dirty=true
+make deploy-web   # desde la raíz: wrangler pages deploy web --project-name scholar-rag --branch main
 ```
 - Sube los archivos de `web/` (estático) y compila `functions/` de la raíz (gate de acceso). Segundos.
 - URL: `https://ideas.geosdata.com` · panel: `/stats.html`. `*.pages.dev` redirige 302 a `ideas.geosdata.com`.
@@ -35,7 +33,7 @@ uv run python -m scripts.search "…"  # verificar retrieval
 La base es Neon (`scholar_rag`), la comparten tu máquina y Cloud Run, así que reindexar desde local ya impacta producción.
 
 ## Secretos (`.env.deploy.yaml`)
-- Lo consume el deploy del api; está **gitignored** (no viaja al repo).
+- `make deploy-api` ya no lo usa (el servicio conserva sus variables). Sirve para recrear el servicio o reemplazar todas sus variables a mano con `--env-vars-file`; está **gitignored** (no viaja al repo).
 - Si clonás el repo limpio o falta, regeneralo desde `api/.env`:
 ```
 cd api
