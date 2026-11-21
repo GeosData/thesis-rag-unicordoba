@@ -18,8 +18,14 @@ class Settings(BaseSettings):
     groq_model: str = "llama-3.3-70b-versatile"
     gateway_url: str = "https://llm-quota-gateway-448285277410.us-east1.run.app/v1"
     gateway_model: str = "meta-llama/llama-3.3-70b-instruct"
+    gateway_api_key: str = "gateway"
     retrieval_top_k: int = 5
     relevance_min_score: float = 0.35
+    cors_origins: str = "https://ideas.geosdata.com"
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
 
 @lru_cache

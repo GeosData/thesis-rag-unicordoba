@@ -25,9 +25,9 @@ def create_app() -> FastAPI:
     application.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_origins=settings.cors_origins_list,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
     )
     application.include_router(api_router)
     return application
