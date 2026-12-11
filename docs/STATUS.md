@@ -11,7 +11,7 @@ RAG sobre 271 tesis (FastAPI + LangGraph, Neon + pgvector, Groq). Web https://id
 
 ## T-002 · Cambios sin commit de 2026-08 en api/app
 - status: open
-- owner: josse
-- verified: 2026-11-21
-- evidence: settings.py, main.py, services/llm.py y services/qa_service.py modificados el 2026-08-31 y nunca commiteados. Guardados sin revisar en la rama `wip/llm-2026-08` (pusheada); main quedó limpio. Revisar si se integran o se descartan.
+- owner: claude
+- verified: 2026-12-11
+- evidence: settings.py, main.py, services/llm.py y services/qa_service.py modificados el 2026-08-31 y nunca commiteados. Guardados sin revisar en la rama `wip/llm-2026-08` (pusheada); main quedó limpio. Revisar si se integran o se descartan. Dueño reasignado 2026-12-11 (vault T-070: owner josse solo para decisión, dinero o acceso exclusivo).
 - verify: `git -C F:/content/portfolio/scholar-rag log --oneline -1 wip/llm-2026-08`
